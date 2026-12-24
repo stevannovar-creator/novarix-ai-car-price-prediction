@@ -406,13 +406,18 @@ class CarPriceModel(nn.Module):
         return self.network(torch.cat(feats, dim=1)).squeeze(1)
 
 
-@st.cache_resource
 def load_artifacts():
-    """تحميل ملف .pth مرة واحدة. تعيد (checkpoint, network) أو (None, None) إن لم يوجد."""
-    files = sorted(glob.glob(os.path.join(OUTPUT_DIR, CHECKPOINT_NAME)))
-    if not files:
-        return None, None
-    ck = torch.load(files[-1], map_location="cpu", weights_only=False)
+    """تعيد (checkpoint, network) أو (None, None) إن لم يوجد ملف النموذج."""
+    path = os.path.join(OUTPUT_DIR, CHECKPOINT_NAME)
+    if not os.path.isfile(path):
+        return None, None          # لا تُخزَّن هذه النتيجة في الكاش
+    return _load_checkpoint(path, os.path.getmtime(path))
+
+
+@st.cache_resource
+def _load_checkpoint(path, modified):
+    """تحميل ملف .pth مرة واحدة، ويُعاد التحميل إذا تغيّر الملف."""
+    ck = torch.load(path, map_location="cpu", weights_only=False)
     maps = ck["category_maps"]
     dims = ck.get("embedding_dimensions") or {
         c: min(50, max(2, int(math.ceil(math.sqrt(len(m) + 1))))) for c, m in maps.items()}
