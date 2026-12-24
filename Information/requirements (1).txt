@@ -1,0 +1,26 @@
+# PyTorch CPU wheels (smaller download, suitable for Streamlit Community Cloud)
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Data
+numpy
+pandas
+
+# Visualisation
+matplotlib
+seaborn
+plotly
+
+# Machine learning and deep learning
+scikit-learn
+torch
+joblib
+
+# Gradient boosting models used in the comparison
+xgboost
+lightgbm
+
+# Web app
+streamlit
+
+# Dataset download
+kagglehub
