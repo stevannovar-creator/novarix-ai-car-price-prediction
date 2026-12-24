@@ -41,7 +41,7 @@ import torch.nn as nn
 # ============================================================
 # 1) الإعدادات والثوابت
 # ============================================================
-DATA_DIR = os.environ.get("CAR_DATA_DIR", r"C:\car_project\car")   # مجلد ملفات CSV
+DATA_DIR = os.path.dirname(os.path.abspath(__file__))   # مجلد ملفات CSV
 OUTPUT_DIR = os.path.join(DATA_DIR, "outputs")                            # مجلد ملف .pth
 IMAGES_DIR = os.path.join(DATA_DIR, "car_images")   # (اختياري) صور محلية: bmw_3_series_2009.jpg أو bmw_3_series.jpg
 CHECKPOINT_NAME = "car_price_one-hot_model.pth"
