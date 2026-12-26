@@ -44,6 +44,11 @@ import random
 
 import numpy as np
 import pandas as pd
+import matplotlib
+
+# Use a non-GUI backend to avoid Tkinter thread errors
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -123,8 +128,8 @@ if not os.path.isdir(path):
 # PLOT AND OUTPUT SETTINGS
 # ------------------------------------------------------------
 
-SHOW_PLOTS = True   # False = حفظ الرسومات فقط بدون فتح نوافذ
-SAVE_PLOTS = True
+SHOW_PLOTS = False   # False = حفظ الرسومات فقط بدون فتح نوافذ
+SAVE_PLOTS = False   # True = حفظ كل رسم كصورة PNG، False = لا تحفظ
 # حفظ كل رسم كصورة PNG
 
 # مجلد منفصل للمخرجات حتى لا تُقرأ ملفات النتائج كأنها بيانات
