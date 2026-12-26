@@ -44,7 +44,7 @@ import torch.nn as nn
 DATA_DIR = os.path.dirname(os.path.abspath(__file__))   # مجلد ملفات CSV
 OUTPUT_DIR = os.path.join(DATA_DIR, "outputs")                            # مجلد ملف .pth
 IMAGES_DIR = os.path.join(DATA_DIR, "car_images")   # (اختياري) صور محلية: bmw_3_series_2009.jpg أو bmw_3_series.jpg
-CHECKPOINT_NAME = "car_price_one-hot_model.pth"
+CHECKPOINT_NAME = "car_price_embedding_model.pth"
 
 MODEL_REFERENCE_YEAR = 2020   # سنة جمع بيانات التدريب (مرجع للنموذج فقط، لا تُستخدم لحساب العمر)
 LUXURY_BRANDS = ["mercedes", "bmw", "audi"]
