@@ -1,50 +1,15 @@
-# ============================================================
-# CAR PRICE PREDICTION - FINAL VERSION (NO DATA LEAKAGE)
-#
-# What is new compared with the previous version:
-#   - Fixed: cleaning is now applied to `car` (not to the last CSV file)
-#   - Fixed: log1p is used for training and expm1 for the inverse
-#   - New engineered features (age, mileage_per_year, ...)
-#   - Many plots + correlation heatmaps (every plot uses plt.show())
-#   - Section 15: Embedding (active) / One-Hot (commented) switch
-#   - Neural network + 8 classical models (+ XGBoost / LightGBM if installed)
-#   - Model comparison, error analysis, feature importance, embeddings plot
-#
-# Requirements: pip install seaborn   (xgboost / lightgbm optional)
-# ============================================================
-#
-# Changes in this final version:
-#   A) price_cat (10 price groups) is created BEFORE the split and used
-#      only for a STRATIFIED split, then dropped (never a feature)
-#   B) The best model is chosen by VALIDATION results, not test results.
-#      The test set is used once, only to report the chosen model
-#   C) Encoding option is a single switch ENCODING_MODE (section 15):
-#      the old Option B ran silently even when Embedding was selected
-#
-# New pipeline order (to prevent data leakage):
-#   1) Load -> row-level cleaning only (rules that learn nothing
-#      from the data: duplicates, impossible values, invalid price)
-#   2) TRAIN / VALIDATION / TEST split   <-- immediately after cleaning
-#   3) Feature engineering (fixed formulas) applied to each part
-#   4) EDA and correlations on the TRAINING part only
-#   5) Anything that is fitted (empty/constant columns, imputer,
-#      scaler, encoders, embeddings) is fitted on TRAIN only
-#      and then only applied to validation / test
-# ============================================================
-
-# ============================================================
+# =============================
 # 1. IMPORT LIBRARIES
-# ============================================================
-
+# ==============================
 import os
 import glob
 import copy
 import time
 import random
-
 import numpy as np
 import pandas as pd
 import matplotlib
+
 
 # Use a non-GUI backend to avoid Tkinter thread errors
 matplotlib.use("Agg")
@@ -128,8 +93,8 @@ if not os.path.isdir(path):
 # PLOT AND OUTPUT SETTINGS
 # ------------------------------------------------------------
 
-SHOW_PLOTS = False   # False = حفظ الرسومات فقط بدون فتح نوافذ
-SAVE_PLOTS = False   # True = حفظ كل رسم كصورة PNG، False = لا تحفظ
+SHOW_PLOTS = True    # False = حفظ الرسومات فقط بدون فتح نوافذ
+SAVE_PLOTS = True    # True = حفظ كل رسم كصورة PNG، False = لا تحفظ
 # حفظ كل رسم كصورة PNG
 
 # مجلد منفصل للمخرجات حتى لا تُقرأ ملفات النتائج كأنها بيانات
